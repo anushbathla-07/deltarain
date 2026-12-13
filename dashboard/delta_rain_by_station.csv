@@ -1,0 +1,64 @@
+
+date,station,district,rain_mm
+2026-12-03,No >=1 cm station reported,Mayiladuthurai,
+2026-12-03,Kodiayakarai,Nagapattinam,10.0
+2026-12-03,Vedaranyam,Nagapattinam,50.0
+2026-12-03,Vedharanyam AWS,Nagapattinam,30.0
+2026-12-03,Adiramapattinam,Thanjavur,30.0
+2026-12-03,Adiramapattinam AWS,Thanjavur,30.0
+2026-12-03,Pattukottai,Thanjavur,10.0
+2026-12-03,Peravurani,Thanjavur,20.0
+2026-12-03,Tiruvaiyaru,Thanjavur,10.0
+2026-12-03,Muthupet,Tiruvarur,50.0
+2026-12-03,Muthupettai ARG,Tiruvarur,40.0
+2026-12-04,Kollidam,Mayiladuthurai,10.0
+2026-12-04,Manalmedu,Mayiladuthurai,20.0
+2026-12-04,Manalmedu ARG,Mayiladuthurai,20.0
+2026-12-04,Nagapattinam,Nagapattinam,30.0
+2026-12-04,Thalaignayer,Nagapattinam,50.0
+2026-12-04,Thirukuvalai,Nagapattinam,10.0
+2026-12-04,Tirupoondi,Nagapattinam,30.0
+2026-12-04,Vedaranyam,Nagapattinam,40.0
+2026-12-04,Vedharanyam AWS,Nagapattinam,20.0
+2026-12-04,Velankanni,Nagapattinam,20.0
+2026-12-04,Adiramapattinam,Thanjavur,20.0
+2026-12-04,Adiramapattinam AWS,Thanjavur,20.0
+2026-12-04,Echanviduthi,Thanjavur,10.0
+2026-12-04,Kumbakonam,Thanjavur,10.0
+2026-12-04,Madukkur,Thanjavur,20.0
+2026-12-04,Neivasal Thenpathi,Thanjavur,10.0
+2026-12-04,Orthanad,Thanjavur,20.0
+2026-12-04,Pattukottai,Thanjavur,30.0
+2026-12-04,Peravurani,Thanjavur,40.0
+2026-12-04,Vettikadu,Thanjavur,10.0
+2026-12-04,Kodavasal,Tiruvarur,10.0
+2026-12-04,Kudavasal ARG,Tiruvarur,10.0
+2026-12-04,Mannargudi,Tiruvarur,30.0
+2026-12-04,Muthupet,Tiruvarur,30.0
+2026-12-04,Muthupettai ARG,Tiruvarur,20.0
+2026-12-04,Nannilam,Tiruvarur,10.0
+2026-12-04,Needamangalam,Tiruvarur,30.0
+2026-12-04,Pandavaiyar Head,Tiruvarur,10.0
+2026-12-04,Thiruthuraipoondi,Tiruvarur,20.0
+2026-12-04,Tiruvarur,Tiruvarur,40.0
+2026-12-04,Tiruvarur AWS,Tiruvarur,40.0
+2026-12-05,No >=1 cm station reported,Mayiladuthurai,
+2026-12-05,No >=1 cm station reported,Nagapattinam,
+2026-12-05,No >=1 cm station reported,Thanjavur,
+2026-12-05,No >=1 cm station reported,Tiruvarur,
+2026-12-06,No >=1 cm station reported,Mayiladuthurai,
+2026-12-06,No >=1 cm station reported,Nagapattinam,
+2026-12-06,No >=1 cm station reported,Thanjavur,
+2026-12-06,No >=1 cm station reported,Tiruvarur,
+2026-12-07,No >=1 cm station reported,Mayiladuthurai,
+2026-12-07,No >=1 cm station reported,Nagapattinam,
+2026-12-07,No >=1 cm station reported,Thanjavur,
+2026-12-07,No >=1 cm station reported,Tiruvarur,
+2026-12-08,No >=1 cm station reported,Mayiladuthurai,
+2026-12-08,No >=1 cm station reported,Nagapattinam,
+2026-12-08,No >=1 cm station reported,Thanjavur,
+2026-12-08,No >=1 cm station reported,Tiruvarur,
+2026-12-09,No >=1 cm station reported,Mayiladuthurai,
+2026-12-09,No >=1 cm station reported,Nagapattinam,
+2026-12-09,No >=1 cm station reported,Thanjavur,
+2026-12-09,No >=1 cm station reported,Tiruvarur,

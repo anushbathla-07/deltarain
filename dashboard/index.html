@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeltaRain | Cauvery Delta Rainfall Monitor</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#eaf2f5;background:#071318}
+*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1180px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.eyebrow{color:#67d6b1;font-size:.76rem;font-weight:800;letter-spacing:.16em}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:.35rem 0}.sub{color:#a9bbc2;margin:0 0 22px}
+.pill{border:1px solid #31505b;border-radius:999px;padding:8px 12px;color:#b9d5dc;font-size:.8rem}
+.panel{background:#10232b;border:1px solid #23404a;border-radius:18px;padding:18px;margin:16px 0}
+h2{font-size:1.1rem;margin:0 0 14px}.district-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.district{background:#0b1b21;border:1px solid #29434b;border-radius:14px;padding:15px}
+.district h3{font-size:1rem;margin:0 0 8px}.gap{font-size:1.65rem;font-weight:800}.muted{color:#9eb2ba;font-size:.86rem}
+.red{color:#ff7777;border-color:#a84343!important;background:#2a171b!important}
+.green{color:#73e0b6}.amber{color:#ffd27a}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+input[type=file]{max-width:100%;color:#c8d9df}
+button{background:#67d6b1;border:0;color:#062019;font-weight:800;padding:10px 14px;border-radius:10px;cursor:pointer}
+.status{color:#a9bbc2;font-size:.85rem}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #28414a;white-space:nowrap}
+th{color:#8fc9c0;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
+.note{line-height:1.55;color:#c1d0d5;margin:8px 0}
+footer{color:#81979f;font-size:.78rem;margin:20px 0}
+@media(max-width:600px){body{padding:15px}.panel{padding:14px}.gap{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="eyebrow">CAUVERY DELTA · SAMBA PADDY</div><h1>DeltaRain</h1><p class="sub">Daily rainfall and district rain-gap monitor</p></div>
+ <div class="pill">Threshold: ≥ 10 mm (1 cm)</div>
+</header>
+
+<section class="panel">
+ <h2>Days since useful rain</h2>
+ <div id="districtCards" class="district-grid"></div>
+ <p class="muted">Red means more than 10 days since the latest qualifying observation in the loaded table. “No record” does not mean zero rain.</p>
+</section>
+
+<section class="panel">
+ <div class="controls">
+  <h2 style="margin:0;flex:1">Station rainfall by day</h2>
+  <label class="muted">Load updated CSV: <input id="csvFile" type="file" accept=".csv,text/csv"></label>
+ </div>
+ <p id="status" class="status">Loading project CSV…</p>
+ <div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Station</th><th>District</th><th>Rainfall (mm)</th><th>Record meaning</th></tr></thead>
+  <tbody id="rainRows"></tbody>
+ </table></div>
+</section>
+
+<section class="panel">
+ <h2>What farmers can and cannot trust</h2>
+ <p class="note">• You can trust the displayed figures as records extracted from the loaded IMD source, provided the PDF rows have been checked and the update date is current.</p>
+ <p class="note">• A station reading does not represent every field in its district; local rainfall can vary significantly.</p>
+ <p class="note">• “Under 10 mm” means no qualifying station was listed, not that rainfall was exactly zero or that irrigation is definitely needed.</p>
+</section>
+<footer>DeltaRain prototype · Public weather data only · Always check the original IMD report and local agricultural advice.</footer>
+
+<script>
+const DISTRICTS = ["Thanjavur","Tiruvarur","Mayiladuthurai","Nagapattinam"];
+const csvUrl = "delta_rain_by_station.csv";
+function parseCSV(text){
+  const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
+  if(lines.length<2) return [];
+  const headers=lines.shift().split(",").map(x=>x.trim().toLowerCase());
+  return lines.map(line=>{
+    const cols=line.split(",");
+    const row={}; headers.forEach((h,i)=>row[h]=(cols[i]||"").trim());
+    return row;
+  }).filter(r=>r.date && r.district);
+}
+function numericRain(v){
+  const s=String(v||"").trim().replace(",",".");
+  if(!s || s.startsWith("<") || /under|nil|missing|no >=/i.test(s)) return null;
+  const n=Number(s); return Number.isFinite(n)?n:null;
+}
+function dayDiff(dateA,dateB){
+  const a=new Date(dateA+"T00:00:00Z"), b=new Date(dateB+"T00:00:00Z");
+  return Math.floor((b-a)/86400000);
+}
+function render(rows){
+  const cards=document.getElementById("districtCards");
+  const body=document.getElementById("rainRows");
+  cards.innerHTML=""; body.innerHTML="";
+  const dates=rows.map(r=>r.date).filter(Boolean).sort();
+  const latest=dates[dates.length-1];
+  DISTRICTS.forEach(d=>{
+    const qualifying=rows.filter(r=>r.district.toLowerCase()===d.toLowerCase() && numericRain(r.rain_mm)!==null && numericRain(r.rain_mm)>=10)
+      .map(r=>r.date).sort();
+    const last=qualifying[qualifying.length-1];
+    let value="No qualifying rain";
+    let detail="No ≥10 mm station record in this table";
+    let cls="";
+    if(last && latest){
+      const days=dayDiff(last,latest);
+      value=days+" day"+(days===1?"":"s");
+      detail="Last qualifying record: "+last;
+      if(days>10) cls="red";
+      else cls="green";
+    }
+    const card=document.createElement("article");
+    card.className="district "+cls;
+    card.innerHTML=`<h3>${d}</h3><div class="gap">${value}</div><div class="muted">${detail}</div>`;
+    cards.appendChild(card);
+  });
+  rows.sort((a,b)=>a.date.localeCompare(b.date)||a.district.localeCompare(b.district)||a.station.localeCompare(b.station));
+  rows.forEach(r=>{
+    const amount=numericRain(r.rain_mm);
+    const meaning=amount===null ? (String(r.rain_mm).startsWith("<")?"Below threshold / no qualifying station":"Not a numeric measurement") : "Reported station amount";
+    const tr=document.createElement("tr");
+    [r.date,r.station,r.district,amount===null?(r.rain_mm||"Not reported"):amount.toFixed(1),meaning].forEach(v=>{
+      const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  document.getElementById("status").textContent=`Loaded ${rows.length} records · latest date: ${latest||"not available"} · threshold: 10 mm`;
+}
+async function start(){
+ try{
+  const response=await fetch(csvUrl);
+  if(!response.ok) throw new Error("CSV not found beside index.html");
+  render(parseCSV(await response.text()));
+ }catch(e){
+  document.getElementById("status").textContent="Could not auto-load CSV. Use “Load updated CSV” to select delta_rain_by_station.csv.";
+ }
+}
+document.getElementById("csvFile").addEventListener("change",async e=>{
+ const file=e.target.files[0]; if(!file)return;
+ render(parseCSV(await file.text()));
+});
+start();
+</script>
+</body>
+</html>

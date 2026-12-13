@@ -1,0 +1,17 @@
+DELTARAIN — START HERE
+
+1) Extract this ZIP.
+2) Open the extracted folder in VS Code (File > Open Folder).
+3) Open VS Code Terminal (Terminal > New Terminal).
+4) Run: setup_windows.bat
+5) Run: run_tests.bat
+6) Run: run_dashboard.bat
+7) Open http://localhost:8000 if it does not open automatically.
+
+IMPORTANT:
+The supplied CSV is an unverified blank data scaffold, not actual rainfall measurements.
+Do not treat blank rainfall as zero. Download and check an official IMD PDF, extract it,
+then manually verify at least 10 rows before claiming results are verified.
+
+Excel file: DeltaRain_Excel_Workbook.xlsx
+Start with the START_HERE sheet.
